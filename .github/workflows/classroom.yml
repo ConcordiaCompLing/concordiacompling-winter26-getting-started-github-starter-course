@@ -19,9 +19,22 @@ jobs:
       with:
         timeout: 10
         setup-command: ''
+    - name: hello-world
+      id: hello-world
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: hello-world
+        setup-command: ''
+        command: "./hello-world.py"
+        input: ''
+        expected-output: The radius is 113.09724 and the codes are ['ff', 'et']
+        comparison-method: contains
+        timeout: 10
+        max-score: 4
     - name: Autograding Reporter
       uses: classroom-resources/autograding-grading-reporter@v1
       env:
         CHECK-OUTPUT_RESULTS: "${{steps.check-output.outputs.result}}"
+        HELLO-WORLD_RESULTS: "${{steps.hello-world.outputs.result}}"
       with:
-        runners: check-output
+        runners: check-output,hello-world
